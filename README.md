@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Listing Page
 
-## Getting Started
+A mock e-commerce product listing page built with Next.js, React and TypeScript,
+using the [Fake Store API](https://fakestoreapi.com) as its data source. It renders
+a responsive product grid (image, title, price, rating, Add to Cart), filters
+products by category without a page refresh, loads more products as you scroll,
+and inserts configuration-driven full-width content (a promo banner) between
+product rows.
 
-First, run the development server:
+## Getting started
+
+```bash
+npm install
+```
+
+### Environment variables
+
+The API base URL is read from an environment variable — nothing is hard-coded.
+
+1. Copy the example file:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Adjust the value if needed:
+
+   | Variable              | Description                                        | Default                     |
+   | --------------------- | -------------------------------------------------- | --------------------------- |
+   | `NEXT_PUBLIC_API_URL` | Base URL of the Fake Store API, no trailing slash. | `https://fakestoreapi.com`  |
+
+   The `NEXT_PUBLIC_` prefix exposes the value to the browser, where products
+   are fetched. It is also used to allow the API's image host in `next.config.ts`.
+   Restart the dev server after changing `.env.local`.
+
+### Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts: `npm run build` (production build), `npm run start` (serve the
+build), `npm run lint` (ESLint).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Configuration
 
-## Learn More
+Rich grid content is driven by `config/rich-grid.ts`: each entry sets the
+component `type`, the `afterRow` insertion position, and `repeat` (insert again
+every `afterRow` rows). Registered component types live in
+`components/ProductGrid/rich-registry.ts`; adding a type requires no changes to
+the grid itself.
 
-To learn more about Next.js, take a look at the following resources:
+## AI tools used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Qwen Code as an agentic coding partner; conventions for the session
+were provided via local instruction files.
