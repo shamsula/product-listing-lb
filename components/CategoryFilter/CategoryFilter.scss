@@ -1,0 +1,121 @@
+.category-filter {
+  margin-bottom: var(--space-3);
+}
+
+.category-filter__box {
+  position: relative;
+  display: inline-block;
+}
+
+.category-filter__button {
+  font: inherit;
+  width: 100%;
+  min-width: 15rem;
+  padding: 0.75rem 2.75rem 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-filter-bg);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.category-filter__button--active {
+  padding-right: 4.5rem;
+}
+
+.category-filter__chevron {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  transition: transform 150ms ease;
+}
+
+.category-filter__chevron--open {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.category-filter__clear {
+  position: absolute;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.category-filter__clear:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.category-filter__list {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  width: 100%;
+  max-height: 16rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.category-filter__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* Mouse hover is its own animated state; it never sets the keyboard highlight. */
+.category-filter__option:hover {
+  animation: category-filter-hover 150ms ease-out forwards;
+}
+
+.category-filter__option--active {
+  background: var(--color-option-active);
+}
+
+.category-filter__option--selected {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.category-filter__check {
+  color: var(--color-accent);
+}
+
+@keyframes category-filter-hover {
+  from {
+    background-color: transparent;
+    transform: translateX(0);
+  }
+  to {
+    background-color: var(--color-option-hover);
+    transform: translateX(0.125rem);
+  }
+}

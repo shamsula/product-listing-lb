@@ -1,0 +1,14 @@
+.plp {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2) var(--space-4);
+}
+
+.plp__heading {
+  margin: 0 0 var(--space-3);
+  font-size: 1.5rem;
+}
+
+.plp__sentinel {
+  height: 0.0625rem;
+}
